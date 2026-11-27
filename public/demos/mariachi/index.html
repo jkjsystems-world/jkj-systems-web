@@ -1,1 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mariachi Real de Plata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo pero elegante, como una invitación de gala; frases cortas y cálidas.
+   IDEA: el traje de charro — terciopelo negro, botonadura y piteado de plata, moño rojo.
+   PICTURE: sombrero de charro 3D bordado en plata que gira al pasar el cursor.
+   COLOUR and TYPE: negro terciopelo, plata, rojo moño; Yeseva One para títulos, Figtree para texto.
+   LAYOUT: portada a lo ancho con el sombrero al centro, luego servicios, repertorio, cómo contratar y cotización. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f1ea,#0c0909);--bg2:light-dark(#ece4d9,#140e0e);--card:light-dark(#fffaf4,#1a1212);
+  --ink:light-dark(#1b1212,#f3ede6);--muted:light-dark(#5e5050,#bdb1a8);--line:light-dark(#d9cdc0,#2e2222);
+  --silver:light-dark(#6c6f76,#d5d8de);--red:light-dark(#a3152a,#d23a4c);--redbg:#8e1022;--hero:#0c0909}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:22px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn,.tab{position:relative;overflow:hidden;isolation:isolate;will-change:transform;transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .35s,background .25s,border-color .25s,color .25s}
+.btn .lbl,.tab .lbl{display:inline-flex;align-items:center;gap:10px;transition:transform .5s cubic-bezier(.2,1.4,.3,1);pointer-events:none}
+.btn::after,.tab::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 48%,rgba(213,216,222,.18) 54%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn .arr{width:18px;height:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+  .btn:hover::after,.tab:hover::after{transform:translateX(120%);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+  .btn--red:hover{box-shadow:0 10px 30px -6px rgba(210,40,64,.65),0 0 0 1px rgba(255,255,255,.12) inset}
+  .btn--ghost:hover{box-shadow:inset 0 0 0 1.5px #fff,0 10px 26px -10px rgba(213,216,222,.5);background:rgba(213,216,222,.08)}
+  .btn:hover .arr{transform:translateX(5px)}
+  .tab:hover{border-color:var(--red);box-shadow:0 8px 20px -10px rgba(163,21,42,.5)}
+}
+.btn:active,.tab:active{transform:scale(.95)!important;transition-duration:.12s}
+.btn--red{background:var(--redbg);color:#fff}.btn--red:hover{background:#a8142a}
+.btn--ghost{background:transparent;color:#f3ede6;box-shadow:inset 0 0 0 1.5px rgba(213,216,222,.5)}.btn--ghost:hover{box-shadow:inset 0 0 0 1.5px #d5d8de}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);background:rgba(12,9,9,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f3ede6;border-bottom:1px solid rgba(213,216,222,.12)}
+.logo{font-family:"Yeseva One",serif;font-size:20px;text-decoration:none;white-space:nowrap}
+.logo span{color:#d5d8de}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.85}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(ellipse 70% 60% at 50% 46%,#3a1016 0%,#1a0b0d 45%,var(--hero) 80%);color:#f3ede6;padding:96px max(5vw,18px) 56px;overflow:hidden;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--hero));z-index:-1}
+.hero__grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:24px;min-height:min(78vh,720px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#d5d8de;margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:1.5px;background:#d5d8de}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02}
+.hero h1 em{font-style:normal;color:#d5d8de}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#cfc5bd;max-width:470px;margin:22px 0 30px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:center;cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage__hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:13px;color:#a99d95;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+.stage.is-on .stage__hint{opacity:0}
+.h-touch{display:none}@media(hover:none){.h-mouse{display:none}.h-touch{display:inline}}
+.stage__fallback{position:absolute;inset:12%;display:none}
+.no3d .stage__fallback{display:block}
+.facts{max-width:1180px;margin:28px auto 0;display:flex;flex-wrap:wrap;gap:10px 34px;color:#bdb1a8;font-size:15px}
+.facts b{color:#f3ede6;font-weight:600}
+
+/* services */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
+.head p{color:var(--muted);max-width:460px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--silver)}
+.card svg{width:44px;height:44px;color:var(--red)}
+.card p{color:var(--muted);font-size:15.5px}
+.card .tag{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--ink)}
+
+/* repertorio */
+.rep{background:var(--bg2)}
+.rep__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.rep__grid>div>p{color:var(--muted);margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Figtree,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--redbg);border-color:var(--redbg);color:#fff}
+.songs{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.songs li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.songs li span{color:var(--muted);font-size:14px;white-space:nowrap}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;padding:28px 28px 28px 84px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:24px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:20px "Yeseva One",serif;background:var(--redbg);color:#fff}
+.step p{color:var(--muted);margin-top:6px;font-size:15.5px}
+
+/* form */
+.quote{background:var(--hero);color:#f3ede6}
+.quote__grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.quote__grid>div>p{color:#bdb1a8;margin-top:16px}
+.contact{margin-top:28px;display:grid;gap:10px;font-size:15.5px;color:#d5d8de}
+form{background:#171010;border:1px solid #2e2222;border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d5d8de}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #3a2c2c;background:#0f0a0a;color:#f3ede6;font:16px Figtree,sans-serif}
+textarea{min-height:96px;resize:vertical}
+form{will-change:transform;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+form.tilting{transition:transform .12s ease-out}
+input,select,textarea{--mx:50%;--my:50%;--sa:0;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(213,216,222,var(--sa)),transparent 65%),#0f0a0a;transition:transform .45s cubic-bezier(.2,1.3,.3,1),border-color .25s,box-shadow .3s,background-color .3s;will-change:transform}
+input:focus,select:focus,textarea:focus{--sa:.1}
+@media(hover:hover){input:hover,select:hover,textarea:hover{--sa:.14;border-color:#6b5a5a;box-shadow:0 12px 26px -14px rgba(0,0,0,.9),0 0 0 1px rgba(213,216,222,.08)}}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#d5d8de;transform:translateY(-3px)!important;box-shadow:0 0 0 3px rgba(213,216,222,.16),0 14px 30px -12px rgba(210,40,64,.45)}
+label .lt{display:inline-block;transition:transform .35s cubic-bezier(.2,1.3,.3,1),color .25s}
+label:focus-within .lt{transform:translateX(6px);color:#fff}
+label:focus-within .lt::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px -14px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);vertical-align:middle}
+.beat{animation:beat .22s ease-out}
+@keyframes beat{50%{box-shadow:0 0 0 5px rgba(213,216,222,.2),0 14px 30px -12px rgba(210,40,64,.55)}}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%,60%{translate:-7px 0}40%,80%{translate:7px 0}}
+[aria-invalid=true]{border-color:#ff9aa6}
+label.reveal{transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.err{color:#ff9aa6;font-size:13px;font-weight:500;min-height:1em}
+.sent{grid-column:1/-1;display:none;padding:16px;border-radius:14px;background:rgba(142,16,34,.25);border:1px solid #8e1022;color:#f3ede6}
+.sent.show{display:block}
+.note{font-size:13px;color:#8f847c;margin-top:28px}
+footer{background:var(--hero);color:#a99d95;border-top:1px solid #2a1f1f;padding:28px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+
+/* decoraciones de mariachi */
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.deco-host{position:relative;overflow:hidden;isolation:isolate}
+.deco-host>.wrap,.deco-host>.hero__grid,.deco-host>.facts{position:relative;z-index:1}
+.deco{position:absolute;z-index:0;pointer-events:none;color:var(--deco,#d5d8de);will-change:transform}
+.fly-note{position:absolute;z-index:0;width:22px;height:33px;pointer-events:none;color:#d5d8de}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.botonadura svg{transition:filter .3s}
+.pite{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .pite{opacity:.07;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 30%,#000 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 30%,#000 75%)}
+.hero .deco{--deco:#d5d8de;opacity:.13}
+.d-guit{width:clamp(180px,22vw,300px);left:-40px;bottom:-60px}
+.d-trom{width:clamp(220px,26vw,380px);right:2%;top:96px}
+.botonadura{position:absolute;top:0;bottom:0;width:28px;display:flex;flex-direction:column;justify-content:space-around;z-index:0;pointer-events:none;color:#d5d8de;opacity:.35}
+.botonadura svg{width:22px;height:22px}
+.botonadura.l{left:max(1.2vw,6px)}.botonadura.r{right:max(1.2vw,6px)}
+.picado{position:absolute;left:0;right:0;top:0;height:110px;z-index:0;pointer-events:none}
+.picado svg{width:100%;height:100%;display:block}
+.picado .flag{transform-box:fill-box;transform-origin:50% 0}
+.has-picado{padding-top:clamp(140px,14vw,170px)}
+.rep .deco{--deco:var(--muted);opacity:.14}
+.d-guit2{width:clamp(200px,24vw,320px);right:-30px;bottom:-40px}
+.rep{padding-bottom:clamp(170px,16vw,210px)}
+.staff{position:absolute;left:0;right:0;bottom:6px;height:170px;z-index:0;pointer-events:none;color:var(--muted);opacity:.18}
+.staff svg{width:100%;height:100%}
+#contratar .pite{opacity:.12}
+#contratar .deco{--deco:var(--muted);opacity:.16}
+.d-viol{width:clamp(90px,10vw,140px);right:4%;top:40px}
+.d-viol2{width:clamp(80px,9vw,120px);left:2%;bottom:30px}
+.quote .deco{--deco:#d5d8de;opacity:.09}
+.d-trom2{width:clamp(240px,30vw,420px);left:-60px;bottom:30px}
+.greca{height:14px;background:repeating-linear-gradient(90deg,#8e1022 0 18px,transparent 18px 22px,#d5d8de 22px 30px,transparent 30px 34px);opacity:.55}
+@media(max-width:900px){.d-trom{display:none}.d-guit{opacity:.08}.botonadura{display:none}.d-guit2,.d-viol2{display:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.beat,.shake{animation:none}label:focus-within .lt{transform:none}}
+@media(max-width:900px){
+  .nav ul{display:none}
+  .hero__grid,.rep__grid,.quote__grid{grid-template-columns:minmax(0,1fr)}
+  .hero__grid{min-height:0;text-align:center}.hero p.lead{margin-inline:auto}.hero__cta,.facts{justify-content:center}
+  .kicker{justify-content:center}
+  .stage{grid-row:1;max-width:460px}
+  .grid,.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .songs{columns:1}form{grid-template-columns:minmax(0,1fr)}
+  .nav .btn{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-violin" viewBox="0 0 100 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="22" r="10"/><path d="M50 22 m-5 0 a5 5 0 1 1 5 5"/>
+      <path d="M44 32 L44 60 M56 32 L56 60"/><path d="M40 38h-6M40 50h-6M60 38h6M60 50h6"/>
+      <rect x="45" y="60" width="10" height="66" rx="3"/>
+      <path d="M50 122 C30 122 18 132 18 150 C18 165 29 171 31 180 C29 190 14 197 14 221 C14 251 32 266 50 266 C68 266 86 251 86 221 C86 197 71 190 69 180 C71 171 82 165 82 150 C82 132 70 122 50 122 Z"/>
+      <path d="M36 186 c-6 6 6 14 0 22 M64 186 c6 6 -6 14 0 22"/>
+      <path d="M38 212h24"/><path d="M45 232h10l-2 24h-6z"/>
+      <path d="M47 40V232M50 40V232M53 40V232"/>
+    </symbol>
+    <symbol id="i-guitarron" viewBox="0 0 160 300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M66 8h28l-4 26H70z"/><circle cx="74" cy="16" r="2"/><circle cx="86" cy="16" r="2"/><circle cx="74" cy="26" r="2"/><circle cx="86" cy="26" r="2"/>
+      <rect x="71" y="34" width="18" height="80" rx="3"/>
+      <path d="M80 112 C42 112 24 126 24 158 C24 174 32 182 32 190 C32 202 12 212 12 242 C12 280 44 294 80 294 C116 294 148 280 148 242 C148 212 128 202 128 190 C128 182 136 174 136 158 C136 126 118 112 80 112 Z"/>
+      <circle cx="80" cy="198" r="19"/><circle cx="80" cy="198" r="25" stroke-dasharray="3 5"/>
+      <rect x="58" y="250" width="44" height="7" rx="2"/>
+      <path d="M74 40V250M78 40V250M82 40V250M86 40V250"/>
+    </symbol>
+    <symbol id="i-trompeta" viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="14" cy="60" rx="5" ry="8"/><path d="M19 60H200M19 66H200"/>
+      <path d="M200 54 C232 52 256 40 286 18 V102 C256 80 232 70 200 68 Z"/>
+      <path d="M70 66 v20 a16 16 0 0 0 16 16 h86 a16 16 0 0 0 16 -16 v-20"/>
+      <rect x="98" y="32" width="12" height="44" rx="2"/><rect x="120" y="32" width="12" height="44" rx="2"/><rect x="142" y="32" width="12" height="44" rx="2"/>
+      <path d="M96 30h16M118 30h16M140 30h16"/><path d="M104 76v10M126 76v10M148 76v10"/>
+    </symbol>
+    <symbol id="i-nota" viewBox="0 0 40 60" fill="currentColor">
+      <ellipse cx="12" cy="48" rx="10" ry="7" transform="rotate(-20 12 48)"/><rect x="19" y="6" width="3" height="42"/><path d="M22 6 C30 12 36 16 34 28 C32 20 28 18 22 18Z"/>
+    </symbol>
+    <symbol id="i-boton" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17" fill="currentColor" opacity=".25"/>
+      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g fill="currentColor"><circle cx="20" cy="9" r="3"/><circle cx="20" cy="31" r="3"/><circle cx="9" cy="20" r="3"/><circle cx="31" cy="20" r="3"/><circle cx="12.2" cy="12.2" r="2.2"/><circle cx="27.8" cy="12.2" r="2.2"/><circle cx="12.2" cy="27.8" r="2.2"/><circle cx="27.8" cy="27.8" r="2.2"/><circle cx="20" cy="20" r="4.5"/></g>
+    </symbol>
+    <pattern id="p-piteado" width="96" height="96" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#a7aab2" stroke-width="1.4" stroke-linecap="round">
+        <path d="M48 12 C30 12 22 30 34 38 C42 43 50 34 44 28"/><path d="M48 12 C66 12 74 30 62 38 C54 43 46 34 52 28"/>
+        <path d="M48 84 C30 84 22 66 34 58 C42 53 50 62 44 68"/><path d="M48 84 C66 84 74 66 62 58 C54 53 46 62 52 68"/>
+        <path d="M48 40 L56 48 L48 56 L40 48 Z"/><circle cx="0" cy="0" r="3"/><circle cx="96" cy="0" r="3"/><circle cx="0" cy="96" r="3"/><circle cx="96" cy="96" r="3"/>
+        <path d="M8 48 h10 M78 48 h10"/>
+      </g>
+    </pattern>
+  </defs>
+</svg>
+<header class="nav">
+  <a class="logo" href="#inicio">Mariachi <span>Real de Plata</span></a>
+  <nav aria-label="Principal"><ul>
+    <li><a href="#servicios">Servicios</a></li><li><a href="#repertorio">Repertorio</a></li><li><a href="#contratar">Cómo contratar</a></li>
+  </ul></nav>
+  <a class="btn btn--red" href="#cotizar">Cotizar fecha</a>
+</header>
+
+<main>
+<section class="hero deco-host" id="inicio">
+  <svg class="pite" aria-hidden="true"><rect width="100%" height="100%" fill="url(#p-piteado)"/></svg>
+  <svg class="deco d-guit" data-r="-18" data-depth="1.2" viewBox="0 0 160 300" aria-hidden="true"><use href="#i-guitarron"/></svg>
+  <svg class="deco d-trom" data-r="-12" data-depth="1.6" viewBox="0 0 300 120" aria-hidden="true"><use href="#i-trompeta"/></svg>
+  <div class="botonadura l" data-n="9"></div><div class="botonadura r" data-n="9"></div>
+  <div class="hero__grid">
+    <div>
+      <span class="kicker">Mariachi para todo evento</span>
+      <h1>La música que hace <em>inolvidable</em> tu fiesta</h1>
+      <p class="lead">Serenatas, bodas, XV años y eventos con mariachi completo, traje de gala y el repertorio que tu familia quiere cantar.</p>
+      <div class="hero__cta">
+        <a class="btn btn--red" href="#cotizar">Cotizar mi evento<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="#repertorio">Ver repertorio</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-label="Sombrero de charro en 3D. Pasa el cursor o arrástralo para girarlo." role="img">
+      <canvas id="hat"></canvas>
+      <svg class="stage__fallback" viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="82" rx="96" ry="22" fill="#1c1314" stroke="#d5d8de" stroke-width="1.5"/><path d="M62 80 C64 30 80 14 100 14 C120 14 136 30 138 80 Z" fill="#1c1314" stroke="#d5d8de" stroke-width="1.5"/><path d="M64 68 Q100 76 136 68" stroke="#d5d8de" stroke-width="5" fill="none"/></svg>
+      <span class="stage__hint"><span class="h-mouse">Pasa el cursor sobre el sombrero</span><span class="h-touch">Arrastra el sombrero para girarlo</span></span>
+    </div>
+  </div>
+  <div class="facts"><span><b>Mariachi completo</b> de 6 a 12 músicos</span><span><b>Traje de gala</b> en cada evento</span><span><b>Coacalco</b> y todo el Valle de México</span></div>
+</section>
+
+<section class="band deco-host has-picado" id="servicios">
+  <div class="picado" data-colors="#8e1022,#c9ccd3,#2a1d1d,#b8862e"></div>
+  <div class="wrap">
+    <div class="head reveal"><h2>Un mariachi para cada momento</h2><p>Llegamos puntuales, con sonido propio y un repertorio que se adapta a tu evento y a tu público.</p></div>
+    <div class="grid" id="services"></div>
+  </div>
+</section>
+
+<section class="band rep deco-host" id="repertorio">
+  <div class="staff" aria-hidden="true"><svg id="staff" preserveAspectRatio="none"></svg></div>
+  <svg class="deco d-guit2" data-r="14" data-depth="1.3" viewBox="0 0 160 300" aria-hidden="true"><use href="#i-guitarron"/></svg>
+  <div class="wrap rep__grid">
+    <div><h2>Repertorio</h2><p>Más de 300 canciones entre rancheras, boleros, sones y huapangos. Si tienen una canción especial, la preparamos para su evento.</p></div>
+    <div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <ul class="songs" id="songs" role="tabpanel"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band deco-host" id="contratar">
+  <svg class="pite" aria-hidden="true"><rect width="100%" height="100%" fill="url(#p-piteado)"/></svg>
+  <svg class="deco d-viol" data-r="20" data-depth="1.5" viewBox="0 0 100 300" aria-hidden="true"><use href="#i-violin"/></svg>
+  <svg class="deco d-viol2" data-r="-24" data-depth="1.1" viewBox="0 0 100 300" aria-hidden="true"><use href="#i-violin"/></svg>
+  <div class="wrap">
+    <div class="head reveal"><h2>Contratar es muy fácil</h2><p>Aparta tu fecha con anticipación, sobre todo en mayo, septiembre y diciembre.</p></div>
+    <div class="steps">
+      <div class="step reveal"><h3>Cuéntanos tu evento</h3><p>Fecha, hora, lugar y qué celebran. Con eso armamos tu cotización.</p></div>
+      <div class="step reveal"><h3>Aparta tu fecha</h3><p>Confirmas con un anticipo y elegimos juntos las canciones especiales.</p></div>
+      <div class="step reveal"><h3>Disfruta la fiesta</h3><p>Llegamos antes para acomodarnos y tocamos el tiempo contratado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band quote deco-host has-picado" id="cotizar">
+  <div class="picado" data-colors="#8e1022,#d5d8de,#5a1220,#f3ede6"></div>
+  <svg class="deco d-trom2" data-r="8" data-depth="1.4" viewBox="0 0 300 120" aria-hidden="true"><use href="#i-trompeta"/></svg>
+  <div class="botonadura l" data-n="12"></div><div class="botonadura r" data-n="12"></div>
+  <div class="wrap quote__grid">
+    <div>
+      <h2>Cotiza tu evento</h2>
+      <p>Te respondemos por WhatsApp con disponibilidad y precio para tu fecha.</p>
+      <div class="contact"><span>WhatsApp: 55 0000 0000</span><span>Correo: contacto@mariachirealdeplata.mx</span><span>Coacalco, Estado de México</span></div>
+      <p class="note">Página de muestra con datos de ejemplo, hecha por JKJ SYSTEMS.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Nombre<input id="f-name" name="name" autocomplete="name" required><span class="err" data-for="f-name"></span></label>
+      <label>WhatsApp<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" data-for="f-phone"></span></label>
+      <label>Tipo de evento<select id="f-type" name="type" required><option value="">Elige uno</option><option>Serenata</option><option>Boda</option><option>XV años</option><option>Cumpleaños</option><option>Evento de empresa</option><option>Misa o despedida</option></select><span class="err" data-for="f-type"></span></label>
+      <label>Fecha<input id="f-date" name="date" type="date" required><span class="err" data-for="f-date"></span></label>
+      <label class="full">Lugar del evento<input id="f-place" name="place" placeholder="Colonia y municipio"></label>
+      <label class="full">Canciones o detalles<textarea id="f-msg" name="msg" placeholder="Por ejemplo: una hora de mariachi y Las Mañanitas para mi mamá"></textarea></label>
+      <button class="btn btn--red full" type="submit">Pedir cotización<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="sent" id="sent" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="greca" aria-hidden="true"></div>
+<footer><div class="wrap"><span>© 2026 Mariachi Real de Plata</span><span>Diseño y desarrollo: JKJ SYSTEMS</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ---------- content ---------- */
+const ICON = {
+  serenata:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
+  boda:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2"/>',
+  xv:'<path d="M5 9l3 3 4-6 4 6 3-3-2 10H7z"/>',
+  fiesta:'<path d="M4 20l5-14 9 9z"/><path d="M14 4l1 2M19 7l2-1M18 3l-1 2"/>',
+  empresa:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>',
+  misa:'<path d="M12 3v18M7 8h10"/>'
+};
+const SERVICES = [
+  ['serenata','Serenatas','La sorpresa perfecta para declararte, pedir perdón o celebrar a mamá. Desde 5 canciones.','Ideal para la noche'],
+  ['boda','Bodas','Entrada, misa, vals y fiesta. Acompañamos cada momento del día más importante.','Misa y recepción'],
+  ['xv','XV años','Mañanitas, vals y el baile sorpresa con mariachi en vivo.','Vals con mariachi'],
+  ['fiesta','Cumpleaños y fiestas','Las Mañanitas, brindis y una hora de música para que todos canten.','Por hora'],
+  ['empresa','Eventos de empresa','Posadas, aniversarios e inauguraciones con presentación de gala.','Factura disponible'],
+  ['misa','Misas y despedidas','Música respetuosa para acompañar a la familia en momentos importantes.','Repertorio sacro']
+];
+document.getElementById('services').innerHTML = SERVICES.map(([i,t,d,g]) =>
+  `<article class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[i]}</svg><h3>${t}</h3><p>${d}</p><span class="tag">${g}</span></article>`).join('');
+
+const REP = {
+  'Rancheras':[['El Rey','José Alfredo Jiménez'],['Volver, volver','Fernando Z. Maldonado'],['Si nos dejan','José Alfredo Jiménez'],['Hermoso cariño','Fernando Z. Maldonado'],['El Son de la Negra','Tradicional'],['Cielito lindo','Quirino Mendoza']],
+  'Boleros':[['Sabor a mí','Álvaro Carrillo'],['Bésame mucho','Consuelo Velázquez'],['Contigo aprendí','Armando Manzanero'],['Perfidia','Alberto Domínguez']],
+  'Para festejar':[['Las Mañanitas','Tradicional'],['De colores','Tradicional'],['Guadalajara','Pepe Guízar'],['Mi ciudad','Guadalupe Trigo']],
+  'Huapangos':[['El Pastor','Cuco Sánchez'],['Cucurrucucú paloma','Tomás Méndez'],['La Malagueña','Elpidio Ramírez'],['El Querreque','Tradicional']]
+};
+const tabs = document.getElementById('tabs'), songs = document.getElementById('songs');
+const names = Object.keys(REP);
+tabs.innerHTML = names.map((n,i)=>`<button class="tab" role="tab" id="tab-${i}" aria-selected="${i===0}" data-i="${i}">${n}</button>`).join('');
+const showRep = i => {
+  [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected', k===i));
+  songs.setAttribute('aria-labelledby','tab-'+i);
+  songs.innerHTML = REP[names[i]].map(([s,a])=>`<li>${s}<span>${a}</span></li>`).join('');
+};
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showRep(+b.dataset.i); });
+tabs.addEventListener('keydown', e => {
+  const cur = names.findIndex((_,k)=>tabs.children[k].getAttribute('aria-selected')==='true');
+  if (e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n=(cur+(e.key==='ArrowRight'?1:names.length-1))%names.length; showRep(n); tabs.children[n].focus(); }
+});
+showRep(0);
+
+/* ---------- decoraciones ---------- */
+document.querySelectorAll('.botonadura').forEach(el => {
+  el.innerHTML = Array.from({length:+el.dataset.n}, () => '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-boton"/></svg>').join('');
+});
+const flagPath = (x, w, h) => {
+  // banderita con borde de picos abajo y figuras recortadas (evenodd)
+  let d = `M${x} 0H${x+w}V${h}`;
+  const n = 6, step = w / n;
+  for (let i = n; i > 0; i--) d += `L${x + i*step - step/2} ${h + 8}L${x + (i-1)*step} ${h}`;
+  d += 'Z';
+  const cx = x + w/2, cy = h * .42;
+  d += `M${cx} ${cy-16}L${cx+12} ${cy}L${cx} ${cy+16}L${cx-12} ${cy}Z`;
+  for (const [dx, dy] of [[-22,-20],[22,-20],[-22,22],[22,22]]) { const px = cx+dx, py = cy+dy; d += `M${px-4} ${py}a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z`; }
+  d += `M${x+8} ${h-12}h${w-16}v4h-${w-16}Z`;
+  return d;
+};
+const drawPicado = el => {
+  const W = el.clientWidth || 1000, fw = 74, gap = 10, h = 64;
+  const cols = el.dataset.colors.split(',');
+  const n = Math.ceil(W / (fw + gap)) + 1;
+  let out = `<svg viewBox="0 0 ${W} 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 14 Q${W/2} 30 ${W} 14" stroke="#a7aab2" stroke-width="1.5" fill="none" opacity=".6"/>`;
+  for (let i = 0; i < n; i++) {
+    const x = i * (fw + gap) + 4, t = x / W, y = 14 + 16 * 4 * t * (1 - t) * .9;
+    out += `<g transform="translate(0 ${y.toFixed(1)})"><path class="flag" data-i="${i}" fill-rule="evenodd" fill="${cols[i % cols.length]}" opacity=".9" d="${flagPath(x, fw, h)}"/></g>`;
+  }
+  el.innerHTML = out + '</svg>';
+};
+const drawStaff = () => {
+  const s = document.getElementById('staff'); if (!s) return;
+  const W = s.clientWidth || 1000, H = s.clientHeight || 180;
+  const wave = (x, k) => 40 + k * 18 + Math.sin(x / W * Math.PI * 2) * 26;
+  let o = '';
+  for (let k = 0; k < 5; k++) { let d = ''; for (let x = 0; x <= W; x += 20) d += (x ? 'L' : 'M') + x + ' ' + wave(x, k).toFixed(1); o += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.3"/>`; }
+  const notes = [.08,.17,.26,.38,.47,.6,.71,.83,.93];
+  notes.forEach((f, i) => { const x = f * W, y = wave(x, (i * 3) % 5) - 42; o += `<use class="snote" data-f="${f}" data-k="${(i*3)%5}" href="#i-nota" x="${(x-12).toFixed(0)}" y="${y.toFixed(0)}" width="26" height="40"/>`; });
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = o;
+  staffInfo = { W, wave };
+};
+let staffInfo = null;
+const pics = document.querySelectorAll('.picado');
+const decoRO = new ResizeObserver(() => { pics.forEach(drawPicado); drawStaff(); });
+pics.forEach(p => decoRO.observe(p)); decoRO.observe(document.getElementById('staff'));
+
+/* ---------- botones magnéticos ---------- */
+const wrapLbl = el => { if (el.querySelector(':scope > .lbl')) return; const l = document.createElement('span'); l.className = 'lbl'; while (el.firstChild) l.appendChild(el.firstChild); el.appendChild(l); };
+const magnet = el => {
+  wrapLbl(el);
+  const lbl = el.querySelector(':scope > .lbl');
+  el.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+    el.style.transition = 'transform .15s ease-out,box-shadow .35s,background .25s,border-color .25s,color .25s';
+    el.style.transform = `translate(${(x * 9).toFixed(1)}px,${(y * 7 - 3).toFixed(1)}px) rotate(${(x * 2).toFixed(2)}deg) scale(1.04)`;
+    lbl.style.transition = 'transform .15s ease-out';
+    lbl.style.transform = `translate(${(x * 5).toFixed(1)}px,${(y * 4).toFixed(1)}px)`;
+  });
+  el.addEventListener('pointerleave', () => { el.style.transition = ''; el.style.transform = ''; lbl.style.transition = ''; lbl.style.transform = ''; });
+};
+document.querySelectorAll('.btn').forEach(magnet);
+const tabsMag = () => document.querySelectorAll('.tab').forEach(magnet);
+tabsMag();
+
+/* ---------- movimiento de las decoraciones ---------- */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { threshold:.15 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; revealIO.observe(el); });
+
+if (!still) {
+  const hosts = [...document.querySelectorAll('.deco-host')];
+  const live = new Set();
+  const hostIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
+  hosts.forEach(h => hostIO.observe(h));
+  let px = 0, py = 0, sx = 0, sy = 0, lastPX = null, lastPY = 0;
+  const wind = new Map(); // viento por sección para el papel picado
+  addEventListener('pointermove', e => {
+    px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
+    if (lastPX !== null) {
+      const sp = Math.min(40, Math.hypot(e.clientX - lastPX, e.clientY - lastPY));
+      const host = e.target.closest && e.target.closest('.has-picado');
+      if (host) wind.set(host, Math.min(14, (wind.get(host) || 0) + sp * .12));
+    }
+    lastPX = e.clientX; lastPY = e.clientY;
+  }, { passive:true });
+
+  // notas que salen de la trompeta
+  const hero = document.getElementById('inicio'), trom = document.querySelector('.d-trom');
+  const spawnNote = () => {
+    if (!live.has(hero) || !trom || getComputedStyle(trom).display === 'none' || document.hidden) return;
+    const hr = hero.getBoundingClientRect(), tr = trom.getBoundingClientRect();
+    const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    n.setAttribute('viewBox', '0 0 40 60'); n.setAttribute('class', 'fly-note'); n.setAttribute('aria-hidden', 'true');
+    n.innerHTML = '<use href="#i-nota"/>';
+    n.style.left = (tr.right - hr.left - 40) + 'px'; n.style.top = (tr.top - hr.top + tr.height * .25) + 'px';
+    hero.appendChild(n);
+    const dx = -40 - Math.random() * 120, dy = 120 + Math.random() * 120, rot = (Math.random() - .5) * 60;
+    n.animate([{ opacity:0, transform:'translate(0,0) scale(.6)' }, { opacity:.45, offset:.2 }, { opacity:0, transform:`translate(${dx}px,${dy}px) rotate(${rot}deg) scale(1.1)` }],
+      { duration:3800, easing:'cubic-bezier(.3,.6,.3,1)' }).onfinish = () => n.remove();
+  };
+  setInterval(spawnNote, 900);
+
+  const decos = [...document.querySelectorAll('.deco')];
+  const botones = [...document.querySelectorAll('.botonadura')];
+  const tick = now => {
+    const t = now / 1000;
+    sx += (px - sx) * .06; sy += (py - sy) * .06;
+    decos.forEach((d, i) => {
+      if (!live.has(d.parentElement)) return;
+      const r = +d.dataset.r || 0, k = +d.dataset.depth || 1;
+      const rect = d.parentElement.getBoundingClientRect();
+      const scrollP = (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight; // -1..1 aprox
+      const fx = -sx * 46 * k, fy = -sy * 34 * k + scrollP * -60 * k + Math.sin(t * .9 + i) * 10;
+      const ry = sx * 26 * k, rx = -sy * 18 * k, rz = r + Math.sin(t * .7 + i * 2) * 3 + scrollP * 8;
+      d.style.transform = `perspective(700px) translate3d(${fx.toFixed(1)}px,${fy.toFixed(1)}px,0) rotate(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+    });
+    botones.forEach(b => {
+      if (!live.has(b.parentElement)) return;
+      [...b.children].forEach((c, i) => {
+        const a = scrollY * .35 + i * 24 + t * 12;
+        const glow = (Math.sin(t * 1.6 - i * .55) + 1) / 2;
+        c.style.transform = `rotate(${a.toFixed(1)}deg) scale(${(.92 + glow * .16).toFixed(3)})`;
+        c.style.filter = `drop-shadow(0 0 ${(glow * 6).toFixed(1)}px rgba(255,255,255,${(glow * .55).toFixed(2)}))`;
+      });
+    });
+    document.querySelectorAll('.picado').forEach(pc => {
+      const host = pc.parentElement; if (!live.has(host)) return;
+      const w = (wind.get(host) || 0) * .97; wind.set(host, w);
+      pc.querySelectorAll('.flag').forEach(f => {
+        const i = +f.dataset.i;
+        const a = Math.sin(t * 1.3 + i * .55) * (2.2 + w * .5) + Math.sin(t * 3.1 + i) * w * .35;
+        f.style.transform = `rotate(${a.toFixed(2)}deg) skewX(${(a * .4).toFixed(2)}deg)`;
+      });
+    });
+    if (staffInfo && live.has(document.getElementById('repertorio'))) {
+      const { W, wave } = staffInfo;
+      document.querySelectorAll('.snote').forEach((n, i) => {
+        const x = ((+n.dataset.f * W - t * 40) % W + W) % W;
+        const y = wave(x, +n.dataset.k) - 42 + Math.sin(t * 2 + i) * 6;
+        n.setAttribute('x', (x - 12).toFixed(0)); n.setAttribute('y', y.toFixed(0));
+      });
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ---------- form (demo) ---------- */
+const form = document.getElementById('form'), sent = document.getElementById('sent');
+const dateIn = document.getElementById('f-date');
+dateIn.min = new Date().toISOString().slice(0,10);
+const rules = {
+  'f-name': v => v.trim().length >= 2 || 'Escribe tu nombre.',
+  'f-phone': v => v.replace(/\D/g,'').length === 10 || 'Escribe un WhatsApp de 10 dígitos.',
+  'f-type': v => !!v || 'Elige el tipo de evento.',
+  'f-date': v => (!!v && v >= dateIn.min) || 'Elige una fecha a partir de hoy.'
+};
+const check = id => { const r = rules[id](document.getElementById(id).value); const m = r===true?'':r; form.querySelector(`[data-for="${id}"]`).textContent = m; document.getElementById(id).setAttribute('aria-invalid', !!m); return !m; };
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = Object.keys(rules).map(check).every(Boolean);
+  if (!ok) {
+    form.querySelectorAll('[aria-invalid=true]').forEach(f => { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); });
+    form.querySelector('[aria-invalid=true]').focus(); sent.classList.remove('show'); return;
+  }
+  const n = document.getElementById('f-name').value.trim().split(/\s+/)[0];
+  const d = new Date(dateIn.value+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  sent.textContent = `¡Gracias, ${n}! Revisamos disponibilidad para el ${d} y te escribimos por WhatsApp. (Página de muestra: el formulario no envía datos.)`;
+  sent.classList.add('show'); form.reset();
+});
+Object.keys(rules).forEach(id => document.getElementById(id).addEventListener('input', () => { if (form.querySelector(`[data-for="${id}"]`).textContent) check(id); }));
+
+/* ---------- formulario con movimiento ---------- */
+form.querySelectorAll('label').forEach((lab, i) => {
+  const tn = [...lab.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+  if (tn) { const sp = document.createElement('span'); sp.className = 'lt'; sp.textContent = tn.textContent.trim(); lab.replaceChild(sp, tn); }
+  lab.classList.add('reveal'); lab.style.transitionDelay = i * 70 + 'ms'; revealIO.observe(lab);
+});
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+form.querySelectorAll('input,select,textarea').forEach(f => {
+  f.addEventListener('pointermove', e => {
+    const r = f.getBoundingClientRect();
+    f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    if (calm() || e.pointerType !== 'mouse' || document.activeElement === f) return;
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    f.style.transition = 'transform .15s ease-out,border-color .25s,box-shadow .3s';
+    f.style.transform = `perspective(600px) translateY(-3px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+  });
+  f.addEventListener('pointerleave', () => { f.style.transition = ''; f.style.transform = ''; });
+  f.addEventListener('focus', () => { f.style.transition = ''; f.style.transform = ''; });
+  f.addEventListener('input', () => { if (calm()) return; f.classList.remove('beat'); void f.offsetWidth; f.classList.add('beat'); });
+  f.addEventListener('animationend', () => f.classList.remove('beat', 'shake'));
+});
+form.addEventListener('pointermove', e => {
+  if (calm() || e.pointerType !== 'mouse' || form.contains(document.activeElement) && document.activeElement !== form) { form.style.transform = ''; return; }
+  const r = form.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  form.classList.add('tilting');
+  form.style.transform = `perspective(1400px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+  form.style.boxShadow = `${(-x * 30).toFixed(0)}px ${(30 - y * 20).toFixed(0)}px 60px -30px rgba(142,16,34,.55)`;
+});
+form.addEventListener('pointerleave', () => { form.classList.remove('tilting'); form.style.transform = ''; form.style.boxShadow = ''; });
+
+/* ---------- 3D sombrero ---------- */
+const stage = document.getElementById('stage'), canvas = document.getElementById('hat');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gl3d = false;
+try { gl3d = !!window.THREE && !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl')); } catch (err) {}
+if (!gl3d) { document.documentElement.classList.add('no3d'); canvas.remove(); }
+else {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+  camera.position.set(0, 3.7, 10); camera.lookAt(0, .5, 0);
+
+  // lights
+  scene.add(new THREE.HemisphereLight(0xfff2e6, 0x2a0a10, .55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(4, 6, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff5a6e, 1.3); rim.position.set(-5, 2, -4); scene.add(rim);
+  const fill = new THREE.PointLight(0xdfe6ff, .7, 20); fill.position.set(-3, 1.5, 4); scene.add(fill);
+
+  // felt texture (subtle noise)
+  const tc = document.createElement('canvas'); tc.width = tc.height = 256;
+  const tx = tc.getContext('2d'); const id = tx.createImageData(256,256);
+  for (let i=0;i<id.data.length;i+=4){ const v = 26 + Math.random()*14; id.data[i]=v+6; id.data[i+1]=v-6; id.data[i+2]=v-4; id.data[i+3]=255; }
+  tx.putImageData(id,0,0);
+  const feltTex = new THREE.CanvasTexture(tc); feltTex.wrapS = feltTex.wrapT = THREE.RepeatWrapping; feltTex.repeat.set(8,4);
+  feltTex.encoding = THREE.sRGBEncoding;
+
+  const felt = new THREE.MeshStandardMaterial({ map:feltTex, color:0x9c8a8a, roughness:.92, metalness:0, side:THREE.DoubleSide });
+  const silver = new THREE.MeshStandardMaterial({ color:0xe9edf2, roughness:.22, metalness:.95, emissive:0x2a2c30, emissiveIntensity:.35 });
+  const redMat = new THREE.MeshStandardMaterial({ color:0x9a1024, roughness:.5, metalness:.1 });
+
+  // profile of the hat (radius, height), top surface then underside
+  const top = [[0,2.05],[.28,2.03],[.5,1.96],[.64,1.82],[.72,1.55],[.76,1.15],[.8,.78],[.86,.5],[.98,.36],[1.3,.28],[1.7,.26],[2.05,.3],[2.32,.42],[2.5,.62],[2.58,.8],[2.6,.88]];
+  const under = [[2.55,.86],[2.48,.66],[2.3,.47],[2.04,.36],[1.7,.32],[1.3,.34],[.98,.42],[.86,.56]];
+  const pts = top.concat(under).map(([r,y]) => new THREE.Vector2(r, y));
+  const hat = new THREE.Group();
+  hat.add(new THREE.Mesh(new THREE.LatheGeometry(pts, 128), felt));
+
+  // height of the brim top at radius r
+  const yAt = r => { for (let i=1;i<top.length;i++){ const [r0,y0]=top[i-1],[r1,y1]=top[i]; if (r>=r0 && r<=r1) return y0+(y1-y0)*(r-r0)/(r1-r0); } return .3; };
+
+  // toquilla (hat band) with red bow-like knots
+  const band = new THREE.Mesh(new THREE.TorusGeometry(.835, .07, 16, 96), silver);
+  band.rotation.x = Math.PI/2; band.position.y = .62; hat.add(band);
+  const band2 = new THREE.Mesh(new THREE.TorusGeometry(.79, .035, 12, 96), silver);
+  band2.rotation.x = Math.PI/2; band2.position.y = .86; hat.add(band2);
+
+  // concentric piteado rings on the brim
+  [1.18, 1.62, 2.12].forEach(r => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .022, 8, 160), silver);
+    ring.rotation.x = Math.PI/2; ring.position.y = yAt(r) + .012; hat.add(ring);
+  });
+  // edge trim
+  const edge = new THREE.Mesh(new THREE.TorusGeometry(2.58, .05, 12, 180), silver);
+  edge.rotation.x = Math.PI/2; edge.position.y = .85; hat.add(edge);
+
+  // arabesque motifs between rings: small curled tori + silver beads
+  const motif = new THREE.TorusGeometry(.13, .018, 8, 32, Math.PI * 1.5);
+  const bead = new THREE.SphereGeometry(.045, 16, 12);
+  const N = 16;
+  for (let i=0;i<N;i++){
+    const a = i / N * Math.PI * 2;
+    [[1.4, 0],[1.87, Math.PI / N]].forEach(([r, off]) => {
+      const aa = a + off;
+      const m = new THREE.Mesh(motif, silver);
+      m.position.set(Math.cos(aa)*r, yAt(r)+.02, Math.sin(aa)*r);
+      m.rotation.set(-Math.PI/2, 0, -aa);
+      hat.add(m);
+      const b = new THREE.Mesh(bead, silver);
+      const rb = r + .2;
+      b.position.set(Math.cos(aa)*rb, yAt(rb)+.03, Math.sin(aa)*rb); hat.add(b);
+    });
+  }
+  // crown studs
+  for (let i=0;i<12;i++){
+    const a = i/12*Math.PI*2;
+    const s = new THREE.Mesh(bead, silver); s.scale.setScalar(1.15);
+    s.position.set(Math.cos(a)*.79, 1.2, Math.sin(a)*.79); hat.add(s);
+  }
+  // red knot on the band
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(.09, .035, 64, 8), redMat);
+  knot.position.set(0, .62, .9); hat.add(knot);
+
+  // soft shadow disc
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const sx = sc.getContext('2d'); const g = sx.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,'rgba(0,0,0,.55)'); g.addColorStop(1,'rgba(0,0,0,0)'); sx.fillStyle = g; sx.fillRect(0,0,128,128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.4), new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(sc), transparent:true, depthWrite:false }));
+  shadow.rotation.x = -Math.PI/2; shadow.position.y = -.35; scene.add(shadow);
+
+  hat.position.y = -.2; hat.rotation.x = .12;
+  scene.add(hat);
+
+  // interaction
+  let speed = reduce ? 0 : .25, target = speed, tiltX = .12, tiltZ = 0, tX = .12, tZ = 0;
+  let dragging = false, lastX = 0, vel = 0;
+  const idle = reduce ? 0 : .25, hover = reduce ? .6 : 2.6;
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { target = hover; stage.classList.add('is-on'); } });
+  stage.addEventListener('pointerleave', () => { target = idle; tX = .12; tZ = 0; dragging = false; });
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+    tX = .12 + ny * .45; tZ = -nx * .3;
+    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; vel = dx * .012; hat.rotation.y += vel; }
+  });
+  stage.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; stage.classList.add('is-on'); });
+  addEventListener('pointerup', () => { if (dragging) { dragging = false; speed = vel * 60; } });
+
+  const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(stage);
+
+  let visible = true;
+  const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; }); io.observe(stage);
+  let last = performance.now();
+  const loop = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (visible) {
+      if (!dragging) { speed += (target - speed) * Math.min(1, dt * 2.5); hat.rotation.y += speed * dt; }
+      tiltX += (tX - tiltX) * Math.min(1, dt * 4); tiltZ += (tZ - tiltZ) * Math.min(1, dt * 4);
+      hat.rotation.x = tiltX; hat.rotation.z = tiltZ;
+      hat.position.y = -.2 + (reduce ? 0 : Math.sin(now / 900) * .06);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
